@@ -21,24 +21,26 @@ import { useLang } from "./LanguageProvider";
 import { Eyebrow, Highlight } from "./parts";
 
 // ========================================
-// QUOTE REQUEST FORM ("Obtenez une cotation")
+// QUOTE REQUEST FORM ("Get a quote")
 // Sends to POST /api/v1/quote-requests → Dashboard → Quote requests.
 // Texts: Dashboard → Website → Home → Quote form
 // Without internet the request is kept on the device and sent automatically later.
 // ========================================
 
 const fieldClass =
-  "h-12 w-full rounded-xl border border-slate-200 bg-[#f3f8fc] px-4 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 hover:border-sky-200 focus:border-[#2384c6] focus:bg-white focus:ring-4 focus:ring-sky-500/10";
+  "h-12 w-full border border-[#0c0d10]/25 bg-white px-4 text-sm text-[#0c0d10] outline-none transition placeholder:text-[#a9acb2] hover:border-[#0c0d10] focus:border-[#0c0d10] focus:outline focus:outline-2 focus:outline-offset-0 focus:outline-[#1a8fe3]";
 
-const labelClass = "mb-2 block text-sm font-semibold text-[#123c68]";
+const labelClass =
+  "mb-2 block font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-[#6b6f76]";
 
+// values are sent to the backend as-is: keep them
 const SERVICES = [
-  { value: "SEA", label: ["Sea Groupage", "Groupage Maritime"] },
-  { value: "AIR", label: ["Air Cargo", "Air Cargo"] },
-  { value: "ROAD", label: ["Road Transport", "Transport Routier"] },
-  { value: "CUSTOMS", label: ["Transit & Customs", "Transit – Douane"] },
-  { value: "LOGISTICS", label: ["Logistics", "Logistique"] },
-  { value: "PURCHASE", label: ["Purchasing Center", "Centrale d'Achat"] },
+  { value: "SEA", label: ["Sea Freight", "Fret Maritime"] },
+  { value: "AIR", label: ["Air Freight", "Fret Aérien"] },
+  { value: "ROAD", label: ["Inland Haulage", "Transport Terrestre"] },
+  { value: "CUSTOMS", label: ["Customs Brokerage", "Courtage en douane"] },
+  { value: "LOGISTICS", label: ["Warehousing", "Entreposage & distribution"] },
+  { value: "PURCHASE", label: ["Sourcing", "Sourcing & Achats"] },
 ] as const;
 
 type Result =
@@ -173,7 +175,7 @@ export default function Quote({ compact = false }: { compact?: boolean }) {
     },
     {
       icon: Clock,
-      label: t("Opening hours", "Horaires"),
+      label: t("Office hours", "Heures de bureau"),
       value:
         settings.businessHours ||
         t("Mon - Sat : 9:00 - 17:00", "Lun - Sam : 9:00 - 17:00"),
@@ -189,67 +191,34 @@ export default function Quote({ compact = false }: { compact?: boolean }) {
   return (
     <section
       id="quote"
-      className="relative isolate scroll-mt-24 overflow-hidden bg-gradient-to-b from-[#eaf4fb] to-white px-5 py-20 sm:px-8 sm:py-24 lg:px-10"
+      className="scroll-mt-24 border-b border-[#0c0d10] bg-[#f5f4f0] px-5 py-20 sm:px-8 sm:py-28 lg:px-10"
     >
-      <div className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute -left-32 top-0 h-96 w-96 rounded-full bg-sky-100/70 blur-3xl" />
-        <div className="absolute -bottom-32 right-0 h-80 w-80 rounded-full bg-sky-100/60 blur-3xl" />
-      </div>
-
-      <div
-        className={`mx-auto grid max-w-[1400px] gap-10 lg:gap-16 ${
-          compact ? "" : "lg:grid-cols-[0.8fr_1.2fr]"
-        }`}
-      >
+      <div className={`mx-auto grid max-w-[1400px] gap-12 lg:gap-16 ${compact ? "" : "lg:grid-cols-[0.75fr_1.25fr]"}`}>
         {!compact && (
           <div className="flex flex-col">
-            <Eyebrow>
-              {section.text(
-                "subtitle",
-                t("Get a Quote", "Obtenez une Cotation"),
-              )}
-            </Eyebrow>
+            <Eyebrow index="07">{section.text("subtitle", t("Start a request", "Lancer une demande"))}</Eyebrow>
 
-            <h2 className="text-4xl font-bold leading-tight tracking-tight text-[#123c68] sm:text-5xl">
+            <h2 className="text-4xl font-semibold leading-[1.02] tracking-[-0.035em] text-[#0c0d10] sm:text-6xl">
               <Highlight
-                text={section.text(
-                  "title",
-                  t(
-                    "Let's talk about *your shipment*",
-                    "Parlons de *votre expédition*",
-                  ),
-                )}
+                text={section.text("title", t("Open a *trade request*", "Ouvrir une *demande commerciale*"))}
               />
             </h2>
 
-            <p className="mt-5 max-w-lg text-base leading-8 text-slate-500">
+            <p className="mt-6 max-w-md text-lg leading-8 text-[#3d4047]">
               {section.text(
                 "body",
-                t(
-                  "Fill in the form and our team will get back to you with a quote.",
-                  "Remplissez le formulaire et notre équipe vous recontacte avec une cotation.",
-                ),
+                t("Describe the shipment below. A trade specialist replies with a route and a price.", "Décrivez l'expédition ci-dessous. Un spécialiste répond avec un itinéraire et un prix."),
               )}
             </p>
 
-            <div className="mt-8 space-y-3">
+            <dl className="mt-10 border-t border-[#0c0d10]">
               {contactItems.map((item) => {
                 const Icon = item.icon;
-
                 const content = (
-                  <div className="group flex items-center gap-4 rounded-2xl border border-white bg-white p-4 shadow-[0_6px_24px_rgba(30,71,116,0.06)] transition-all duration-300 hover:-translate-y-0.5 hover:border-sky-200 hover:shadow-[0_12px_32px_rgba(35,132,198,0.14)]">
-                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-sky-50 text-[#2384c6] transition-colors duration-300 group-hover:bg-[#2384c6] group-hover:text-white">
-                      <Icon className="h-5 w-5" />
-                    </div>
-
-                    <div className="min-w-0">
-                      <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
-                        {item.label}
-                      </p>
-                      <p className="mt-0.5 break-words text-sm font-bold text-[#123c68]">
-                        {item.value}
-                      </p>
-                    </div>
+                  <div className="group grid grid-cols-[110px_1fr_auto] items-center gap-4 border-b border-[#0c0d10]/15 py-4 transition-colors hover:bg-white">
+                    <dt className="pl-1 font-mono text-[10px] uppercase tracking-[0.16em] text-[#8a8d91]">{item.label}</dt>
+                    <dd className="break-words text-sm font-medium text-[#0c0d10]">{item.value}</dd>
+                    <Icon className="mr-1 h-4 w-4 text-[#8a8d91] transition-colors group-hover:text-[#1a8fe3]" />
                   </div>
                 );
 
@@ -257,7 +226,7 @@ export default function Quote({ compact = false }: { compact?: boolean }) {
                   <a
                     key={`${item.label}-${item.value}`}
                     href={item.href}
-                    className="block rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2384c6]"
+                    className="block focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#1a8fe3]"
                   >
                     {content}
                   </a>
@@ -265,73 +234,44 @@ export default function Quote({ compact = false }: { compact?: boolean }) {
                   <div key={`${item.label}-${item.value}`}>{content}</div>
                 );
               })}
-            </div>
+            </dl>
           </div>
         )}
 
-        <div className="relative overflow-hidden rounded-[28px] border border-white bg-white shadow-[0_25px_70px_rgba(30,71,116,0.12)]">
-          <div className="h-1.5 bg-gradient-to-r from-[#2384c6] via-[#20a9e8] to-[#e3262e]" />
+        <div className="relative border border-[#0c0d10] bg-white">
+          <div className="flex items-center justify-between border-b border-[#0c0d10] px-5 py-3 font-mono text-[10px] uppercase tracking-[0.18em] text-[#6b6f76]">
+            <span className="flex items-center gap-2">
+              <MessageSquareText className="h-3.5 w-3.5 text-[#1a8fe3]" />
+              {t("New quote request", "Nouvelle demande de cotation")}
+            </span>
+            <span className="hidden sm:inline">{t("Free · no commitment", "Gratuit · sans engagement")}</span>
+          </div>
 
-          <div className="p-6 sm:p-9 lg:p-10">
-            <div className="mb-7 flex items-center gap-4">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#2384c6] to-[#20a9e8] text-white shadow-lg shadow-sky-500/30">
-                <MessageSquareText className="h-6 w-6" />
-              </div>
-
-              <div>
-                <h3 className="text-xl font-bold text-[#123c68] sm:text-2xl">
-                  {t(
-                    "Tell us about your project",
-                    "Parlez-nous de votre projet",
-                  )}
-                </h3>
-                <p className="mt-0.5 text-sm text-slate-500">
-                  {t(
-                    "It only takes a minute. Free and without commitment.",
-                    "Une minute suffit. Gratuit et sans engagement.",
-                  )}
-                </p>
-              </div>
-            </div>
-
+          <div className="p-6 sm:p-9">
             {result ? (
               <div
                 role="status"
-                className={`rounded-2xl border p-6 text-center ${
-                  result.kind === "sent"
-                    ? "border-emerald-200 bg-emerald-50"
-                    : "border-amber-200 bg-amber-50"
+                className={`border p-7 text-center ${
+                  result.kind === "sent" ? "border-[#0c0d10] bg-[#f5f4f0]" : "border-amber-400 bg-amber-50"
                 }`}
               >
                 <div
-                  className={`mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full ${
-                    result.kind === "sent"
-                      ? "bg-emerald-100 text-emerald-600"
-                      : "bg-amber-100 text-amber-600"
+                  className={`mx-auto mb-4 flex h-14 w-14 items-center justify-center ${
+                    result.kind === "sent" ? "bg-[#0c0d10] text-white" : "bg-amber-100 text-amber-700"
                   }`}
                 >
-                  {result.kind === "sent" ? (
-                    <CheckCircle2 size={28} />
-                  ) : (
-                    <CloudOff size={28} />
-                  )}
+                  {result.kind === "sent" ? <CheckCircle2 size={26} /> : <CloudOff size={26} />}
                 </div>
 
-                <h4 className="text-lg font-bold text-[#123c68]">
+                <h4 className="text-xl font-semibold text-[#0c0d10]">
                   {result.kind === "sent"
-                    ? t(
-                        "Thank you! Your request was sent.",
-                        "Merci ! Votre demande a bien été envoyée.",
-                      )
-                    : t("You are offline", "Vous êtes hors ligne")}
+                    ? t("Request received.", "Demande reçue.")
+                    : t("Offline — request queued", "Hors ligne — demande en file")}
                 </h4>
 
-                <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-slate-600">
+                <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-[#5a5e66]">
                   {result.kind === "sent"
-                    ? t(
-                        "Our team will contact you shortly.",
-                        "Notre équipe vous recontacte très bientôt.",
-                      )
+                    ? t("A trade specialist will reply soon.", "Un spécialiste vous répondra bientôt.")
                     : t(
                         "Your request is saved on this device and will be sent automatically as soon as you are back online.",
                         "Votre demande est enregistrée sur cet appareil et sera envoyée automatiquement dès le retour de la connexion.",
@@ -339,30 +279,23 @@ export default function Quote({ compact = false }: { compact?: boolean }) {
                 </p>
 
                 {result.kind === "sent" && result.number && (
-                  <p className="mt-4 inline-flex rounded-full bg-white px-4 py-2 text-sm font-bold text-[#2384c6] shadow-sm">
-                    {t("Request number", "Numéro de demande")} : {result.number}
+                  <p className="mt-5 inline-flex border border-[#0c0d10] bg-white px-4 py-2 font-mono text-sm text-[#0c0d10]">
+                    {t("Reference", "Référence")} : {result.number}
                   </p>
                 )}
 
                 <button
                   type="button"
                   onClick={() => setResult(null)}
-                  className="mt-5 block w-full text-sm font-semibold text-[#2384c6] hover:underline"
+                  className="mt-5 block w-full font-mono text-xs uppercase tracking-[0.14em] text-[#1a8fe3] hover:underline"
                 >
-                  {t("Send another request", "Envoyer une autre demande")}
+                  {t("New request", "Nouvelle demande")}
                 </button>
               </div>
             ) : (
-              <form
-                onSubmit={onSubmit}
-                className="space-y-5"
-                noValidate={false}
-              >
+              <form onSubmit={onSubmit} className="space-y-6" noValidate={false}>
                 {/* honeypot: hidden from people, bots fill it */}
-                <div
-                  className="absolute -left-[9999px] h-0 w-0 overflow-hidden"
-                  aria-hidden="true"
-                >
+                <div className="absolute -left-[9999px] h-0 w-0 overflow-hidden" aria-hidden="true">
                   <label>
                     Website
                     <input name="website" tabIndex={-1} autoComplete="off" />
@@ -377,7 +310,7 @@ export default function Quote({ compact = false }: { compact?: boolean }) {
                     <input
                       id="quote-name"
                       name="name"
-                      placeholder={t("Your full name", "Votre nom complet")}
+                      placeholder={t("First and last name", "Prénom et nom")}
                       autoComplete="name"
                       required
                       minLength={2}
@@ -402,24 +335,24 @@ export default function Quote({ compact = false }: { compact?: boolean }) {
 
                   <div>
                     <label htmlFor="quote-phone" className={labelClass}>
-                      {t("Phone / WhatsApp", "Téléphone / WhatsApp")} *
+                      {t("Phone (WhatsApp OK)", "Téléphone (WhatsApp OK)")} *
                     </label>
                     <input
                       id="quote-phone"
                       name="phone"
                       type="tel"
                       inputMode="tel"
-                      placeholder="+237 6XX XX XX XX"
+                      placeholder="+000 000 000 000"
                       autoComplete="tel"
                       required
                       maxLength={30}
-                      className={fieldClass}
+                      className={`${fieldClass} font-mono`}
                     />
                   </div>
 
                   <div>
                     <label htmlFor="quote-email" className={labelClass}>
-                      {t("Email address", "Adresse e-mail")}
+                      {t("Work email", "E-mail professionnel")}
                     </label>
                     <input
                       id="quote-email"
@@ -435,10 +368,9 @@ export default function Quote({ compact = false }: { compact?: boolean }) {
 
                 <div>
                   <p className={labelClass}>{t("Service", "Service")} *</p>
-                  <div className="flex flex-wrap gap-2" role="radiogroup">
+                  <div className="grid grid-cols-2 border-l border-t border-[#0c0d10] sm:grid-cols-3" role="radiogroup">
                     {SERVICES.map((item) => {
                       const active = service === item.value;
-
                       return (
                         <button
                           key={item.value}
@@ -446,12 +378,13 @@ export default function Quote({ compact = false }: { compact?: boolean }) {
                           role="radio"
                           aria-checked={active}
                           onClick={() => setService(item.value)}
-                          className={`rounded-full border px-4 py-2.5 text-sm font-semibold transition ${
-                            active
-                              ? "border-[#2384c6] bg-[#2384c6] text-white shadow-md shadow-sky-500/25"
-                              : "border-slate-200 bg-white text-slate-600 hover:border-sky-300 hover:text-[#2384c6]"
+                          className={`flex items-center gap-2.5 border-b border-r border-[#0c0d10] px-3.5 py-3 text-left text-sm font-medium transition ${
+                            active ? "bg-[#0c0d10] text-white" : "text-[#0c0d10] hover:bg-[#f5f4f0]"
                           }`}
                         >
+                          <span
+                            className={`h-3 w-3 shrink-0 border ${active ? "border-[#5fb4f0] bg-[#1a8fe3]" : "border-[#0c0d10]/40"}`}
+                          />
                           {t(item.label[0], item.label[1])}
                         </button>
                       );
@@ -467,7 +400,7 @@ export default function Quote({ compact = false }: { compact?: boolean }) {
                     <input
                       id="quote-origin"
                       name="origin"
-                      placeholder={t("e.g. Mumbai, India", "ex. Mumbai, Inde")}
+                      placeholder={t("e.g. Ningbo, CN", "ex. Ningbo, CN")}
                       maxLength={150}
                       className={fieldClass}
                     />
@@ -480,7 +413,7 @@ export default function Quote({ compact = false }: { compact?: boolean }) {
                     <input
                       id="quote-destination"
                       name="destination"
-                      placeholder={t("e.g. Douala", "ex. Douala")}
+                      placeholder={t("e.g. your city", "ex. votre ville")}
                       maxLength={150}
                       className={fieldClass}
                     />
@@ -498,33 +431,27 @@ export default function Quote({ compact = false }: { compact?: boolean }) {
                       step="any"
                       inputMode="decimal"
                       placeholder="500"
-                      className={fieldClass}
+                      className={`${fieldClass} font-mono`}
                     />
                   </div>
                 </div>
 
                 <div>
                   <label htmlFor="quote-details" className={labelClass}>
-                    {t("Shipment details", "Détails de l'expédition")}
+                    {t("Goods & quantities", "Marchandises & quantités")}
                   </label>
                   <textarea
                     id="quote-details"
                     name="details"
-                    placeholder={t(
-                      "Goods, quantity, preferred date...",
-                      "Marchandises, quantité, date souhaitée...",
-                    )}
+                    placeholder={t("Products, quantity, preferred date...", "Produits, quantité, date souhaitée...")}
                     rows={4}
                     maxLength={3000}
-                    className={`${fieldClass} h-auto resize-y py-3 leading-7`}
+                    className="w-full resize-y border border-[#0c0d10]/25 bg-white px-4 py-3 text-sm leading-7 text-[#0c0d10] outline-none transition placeholder:text-[#a9acb2] hover:border-[#0c0d10] focus:border-[#0c0d10] focus:outline focus:outline-2 focus:outline-offset-0 focus:outline-[#1a8fe3]"
                   />
                 </div>
 
                 {error && (
-                  <p
-                    role="alert"
-                    className="flex items-start gap-3 rounded-xl border border-red-200 bg-red-50 p-4 text-sm leading-6 text-red-700"
-                  >
+                  <p role="alert" className="flex items-start gap-3 border border-red-300 bg-red-50 p-4 text-sm leading-6 text-red-700">
                     <TriangleAlert className="mt-0.5 h-5 w-5 shrink-0" />
                     {error}
                   </p>
@@ -533,27 +460,24 @@ export default function Quote({ compact = false }: { compact?: boolean }) {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#e3262e] to-[#f0484f] py-4 text-base font-bold text-white shadow-lg shadow-red-500/25 transition duration-300 hover:-translate-y-0.5 hover:shadow-red-500/40 disabled:cursor-not-allowed disabled:opacity-60"
+                  className="group flex w-full items-center justify-between bg-[#0c0d10] px-6 py-4 text-base font-medium text-white transition hover:bg-[#1a8fe3] disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {loading ? (
-                    <>
+                    <span className="flex items-center gap-2">
                       <Loader2 className="h-5 w-5 animate-spin" />
-                      {t("Sending request...", "Envoi en cours...")}
-                    </>
+                      {t("Submitting...", "Envoi...")}
+                    </span>
                   ) : (
                     <>
-                      {t("Send my request", "Envoyer ma demande")}
-                      <ArrowRight className="h-4 w-4" />
+                      {t("Submit request", "Soumettre la demande")}
+                      <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
                     </>
                   )}
                 </button>
 
-                <p className="text-center text-xs leading-5 text-slate-400">
-                  * {t("Required fields", "Champs obligatoires")} ·{" "}
-                  {t(
-                    "Your details are only used to answer your request.",
-                    "Vos données servent uniquement à répondre à votre demande.",
-                  )}
+                <p className="font-mono text-[10px] uppercase leading-5 tracking-[0.12em] text-[#8a8d91]">
+                  * {t("Mandatory", "Obligatoire")} ·{" "}
+                  {t("Data used only to process this request.", "Données utilisées uniquement pour cette demande.")}
                 </p>
               </form>
             )}

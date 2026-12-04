@@ -21,7 +21,7 @@ export type Lang = "fr" | "en";
 
 export const LANG_COOKIE = "site_locale";
 
-// French is the main language of COTEX Cameroun
+// French is the main language of INTRAD
 export const DEFAULT_LANG: Lang = "fr";
 
 type LanguageContextType = {

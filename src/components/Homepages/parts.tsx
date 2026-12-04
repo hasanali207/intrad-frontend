@@ -1,13 +1,15 @@
 // Small building blocks shared by the public sections.
+// INTRAD design: "Trade Terminal" — paper background, black ink, sharp edges,
+// one blue accent, mono data labels, tables instead of cards.
 import type { ReactNode } from "react";
 
 /**
- * Text from the dashboard where *words between stars* are shown in the brand blue:
- *   "Tout ce qu'il faut à votre fret, *au même endroit*"
+ * Text from the dashboard where *words between stars* are highlighted:
+ *   "Everything your cargo needs, *in one place*"
  */
 export function Highlight({
   text,
-  className = "text-[#2384c6]",
+  className = "text-[#1a8fe3]",
 }: {
   text: string;
   className?: string;
@@ -29,32 +31,30 @@ export function Highlight({
   );
 }
 
-/** "—— OUR SERVICES" label above a heading */
+/** "[ 01 ] OUR SERVICES ———" label above a heading */
 export function Eyebrow({
   children,
   center = false,
   light = false,
+  index,
 }: {
   children: ReactNode;
   center?: boolean;
   light?: boolean;
+  index?: string;
 }) {
   return (
     <div
-      className={`mb-5 flex items-center gap-3 ${center ? "justify-center" : ""}`}
+      className={`mb-6 flex items-center gap-3 font-mono text-[11px] font-medium uppercase tracking-[0.18em] ${
+        center ? "justify-center" : ""
+      } ${light ? "text-[#a9acb2]" : "text-[#6b6f76]"}`}
     >
-      <span
-        className={`h-[2px] w-10 ${light ? "bg-white/70" : "bg-[#20a5e8]"}`}
-      />
-      <span
-        className={`text-xs font-bold uppercase tracking-[3px] ${light ? "text-white" : "text-[#2384c6]"}`}
-      >
-        {children}
+      <span className={light ? "text-[#5fb4f0]" : "text-[#1a8fe3]"}>
+        [{index ?? "■"}]
       </span>
-      {center && (
-        <span
-          className={`h-[2px] w-10 ${light ? "bg-white/70" : "bg-[#20a5e8]"}`}
-        />
+      <span>{children}</span>
+      {!center && (
+        <span className={`h-px w-16 ${light ? "bg-white/20" : "bg-[#0c0d10]/20"}`} />
       )}
     </div>
   );
@@ -74,17 +74,17 @@ export function RichText({
     .filter(Boolean);
 
   return (
-    <div className={`space-y-4 ${className}`}>
+    <div className={`space-y-5 ${className}`}>
       {lines.map((line, index) =>
         line.startsWith("## ") ? (
           <h2
             key={index}
-            className="pt-4 text-xl font-bold text-[#123c68] first:pt-0"
+            className="border-t border-[#0c0d10]/15 pt-6 text-xl font-semibold tracking-tight text-[#0c0d10] first:border-0 first:pt-0"
           >
             {line.slice(3)}
           </h2>
         ) : (
-          <p key={index} className="text-base leading-8 text-slate-600">
+          <p key={index} className="text-base leading-8 text-[#3d4047]">
             {line}
           </p>
         ),
@@ -93,7 +93,67 @@ export function RichText({
   );
 }
 
-/** Blue page header used on the inner public pages (about, services, contact ...) */
+/** Faint ruled-paper grid */
+export function GridBg({
+  dark = false,
+  className = "",
+}: {
+  dark?: boolean;
+  className?: string;
+}) {
+  return (
+    <div
+      aria-hidden="true"
+      className={`pointer-events-none absolute inset-0 -z-10 ${
+        dark
+          ? "bg-[linear-gradient(to_right,rgba(255,255,255,0.06)_1px,transparent_1px)]"
+          : "bg-[linear-gradient(to_right,rgba(12,13,16,0.06)_1px,transparent_1px)]"
+      } bg-[size:calc(100%/12)_100%] ${className}`}
+    />
+  );
+}
+
+/** Flat panel with a mono title bar (sharp corners) */
+export function WindowFrame({
+  title,
+  children,
+  dark = false,
+  className = "",
+}: {
+  title?: string;
+  children: ReactNode;
+  dark?: boolean;
+  className?: string;
+}) {
+  return (
+    <div
+      className={`overflow-hidden border ${
+        dark ? "border-white/15 bg-[#0c0d10]" : "border-[#0c0d10] bg-white"
+      } ${className}`}
+    >
+      <div
+        className={`flex items-center justify-between border-b px-3 py-2 font-mono text-[10px] uppercase tracking-[0.14em] ${
+          dark ? "border-white/15 text-white/50" : "border-[#0c0d10] text-[#6b6f76]"
+        }`}
+      >
+        <span>{title}</span>
+        <span className="flex gap-1">
+          <span className={`h-2 w-2 ${dark ? "bg-white/30" : "bg-[#0c0d10]/30"}`} />
+          <span className={`h-2 w-2 ${dark ? "bg-white/30" : "bg-[#0c0d10]/30"}`} />
+          <span className="h-2 w-2 bg-[#1a8fe3]" />
+        </span>
+      </div>
+      {children}
+    </div>
+  );
+}
+
+/** Small blinking square "live" indicator */
+export function StatusDot({ className = "bg-[#1a8fe3]" }: { className?: string }) {
+  return <span className={`inline-block h-2 w-2 animate-pulse ${className}`} />;
+}
+
+/** Inner page header: paper background, huge type, mono path line */
 export function PageHero({
   eyebrow,
   title,
@@ -108,29 +168,31 @@ export function PageHero({
   children?: ReactNode;
 }) {
   return (
-    <section className="relative overflow-hidden bg-gradient-to-br from-[#1e5a96] via-[#2384c6] to-[#20a9e8]">
-      {image && (
-        <div
-          className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: `url('${image}')` }}
-          aria-hidden="true"
-        />
-      )}
-      <div className="absolute inset-0 bg-gradient-to-r from-[#1e4774]/90 via-[#2384c6]/75 to-[#20a9e8]/45" />
-      <div className="pointer-events-none absolute -right-24 -top-32 h-[420px] w-[420px] rounded-full border-[60px] border-white/[0.06]" />
+    <section className="relative isolate overflow-hidden border-b border-[#0c0d10] bg-[#f5f4f0]">
+      <GridBg />
 
-      <div className="relative mx-auto max-w-[1400px] px-5 py-20 sm:px-8 sm:py-24 lg:px-10">
-        <div className="max-w-3xl">
-          {eyebrow && <Eyebrow light>{eyebrow}</Eyebrow>}
-          <h1 className="text-4xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl">
-            <Highlight text={title} className="text-sky-100" />
-          </h1>
-          {text && (
-            <p className="mt-5 max-w-2xl text-base leading-8 text-white/90 sm:text-lg">
-              {text}
-            </p>
+      <div className="mx-auto max-w-[1400px] px-5 pb-14 pt-16 sm:px-8 sm:pt-20 lg:px-10">
+        {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
+
+        <div
+          className={`grid gap-10 ${image ? "lg:grid-cols-[1.25fr_0.75fr] lg:items-end" : ""}`}
+        >
+          <div>
+            <h1 className="max-w-5xl text-5xl font-semibold leading-[0.98] tracking-[-0.035em] text-[#0c0d10] sm:text-6xl lg:text-[84px]">
+              <Highlight text={title} />
+            </h1>
+            {text && (
+              <p className="mt-7 max-w-2xl text-lg leading-8 text-[#3d4047]">{text}</p>
+            )}
+            {children}
+          </div>
+
+          {image && (
+            <div className="hidden border border-[#0c0d10] bg-white p-2 lg:block">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={image} alt="" className="aspect-[4/3] w-full object-cover" />
+            </div>
           )}
-          {children}
         </div>
       </div>
     </section>

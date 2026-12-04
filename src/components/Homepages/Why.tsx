@@ -2,11 +2,10 @@
 
 import WebsiteIcon from "@/components/website/WebsiteIcon";
 import { useSection } from "@/components/website/WebsiteProvider";
-import { ShieldCheck } from "lucide-react";
 import { useLang } from "./LanguageProvider";
-import { Eyebrow, Highlight } from "./parts";
+import { Eyebrow, GridBg, Highlight } from "./parts";
 
-// Dashboard → Website → Home → Our strengths
+// Dashboard → Website → Home → Our strengths  (shown as a settings panel with switches)
 export default function Why() {
   const { t } = useLang();
   const section = useSection("home.strengths");
@@ -15,34 +14,34 @@ export default function Why() {
     .items([
       {
         icon: "Layers",
-        title: t("One partner, whole chain", "Un partenaire, toute la chaîne"),
+        title: t("Single point of contact", "Interlocuteur unique"),
         text: t(
-          "Purchase, transport, customs and storage handled by the same team.",
-          "Achat, transport, douane et stockage gérés par la même équipe.",
+          "Purchasing, transport, customs and distribution handled by one team.",
+          "Achat, transport, douane et distribution gérés par une seule équipe.",
         ),
       },
       {
-        icon: "Handshake",
-        title: t("India–Cameroon know-how", "Savoir-faire Inde–Cameroun"),
+        icon: "Globe2",
+        title: t("International reach", "Une portée internationale"),
         text: t(
-          "A South-South, win-win partnership built on both markets.",
-          "Un partenariat Sud-Sud, gagnant-gagnant, ancré dans les deux marchés.",
+          "Suppliers, carriers and agents in the main trade hubs.",
+          "Fournisseurs, transporteurs et agents dans les grands pôles commerciaux.",
         ),
       },
       {
         icon: "ShieldCheck",
-        title: t("Customs without stress", "La douane sans stress"),
+        title: t("Compliance first", "La conformité d'abord"),
         text: t(
-          "We take care of the formalities for your imports and exports.",
-          "Nous prenons en charge les formalités de vos importations et exportations.",
+          "Clean documents and customs formalities, without surprises.",
+          "Des documents propres et des formalités douanières sans surprise.",
         ),
       },
       {
-        icon: "Workflow",
-        title: t("Followed together", "Un suivi conjoint"),
+        icon: "Eye",
+        title: t("Full visibility", "Une visibilité totale"),
         text: t(
-          "We follow your operations with you, step by step, until delivery.",
-          "Nous suivons vos opérations avec vous, étape par étape, jusqu'à la livraison.",
+          "Follow every order and shipment online, step by step.",
+          "Suivez chaque commande et expédition en ligne, étape par étape.",
         ),
       },
     ])
@@ -51,79 +50,57 @@ export default function Why() {
   if (section.hidden || !points.length) return null;
 
   return (
-    <section className="relative isolate overflow-hidden bg-gradient-to-b from-white to-[#eaf4fb] px-5 py-20 sm:px-8 sm:py-24 lg:px-10">
-      <div className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute -left-32 top-10 h-80 w-80 rounded-full bg-sky-100/70 blur-3xl" />
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(35,132,198,0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgba(35,132,198,0.05)_1px,transparent_1px)] bg-[size:56px_56px]" />
-      </div>
+    <section className="relative isolate overflow-hidden border-b border-[#0c0d10] bg-[#0c0d10] px-5 py-20 sm:px-8 sm:py-28 lg:px-10">
+      <GridBg dark />
 
-      <div className="mx-auto grid max-w-[1400px] gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:items-start lg:gap-16">
-        <div className="lg:sticky lg:top-28">
-          <Eyebrow>
-            {section.text("subtitle", t("Our strengths", "Nos atouts"))}
+      <div className="mx-auto grid max-w-[1400px] gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+        <div>
+          <Eyebrow index="03" light>
+            {section.text("subtitle", t("Guarantees", "Garanties"))}
           </Eyebrow>
-
-          <h2 className="max-w-xl text-4xl font-bold leading-tight tracking-tight text-[#123c68] sm:text-5xl">
+          <h2 className="text-4xl font-semibold leading-[1.02] tracking-[-0.035em] text-white sm:text-6xl">
             <Highlight
-              text={section.text(
-                "title",
-                t(
-                  "Logistics that works *for your business*",
-                  "Une logistique qui travaille *pour vos affaires*",
-                ),
-              )}
+              text={section.text("title", t("What we *never compromise* on", "Ce sur quoi nous ne *transigeons jamais*"))}
+              className="text-[#5fb4f0]"
             />
           </h2>
-
-          <p className="mt-6 max-w-lg text-base leading-8 text-slate-500">
+          <p className="mt-8 max-w-md text-lg leading-8 text-[#a9acb2]">
             {section.text(
               "body",
               t(
-                "COTEX helps you optimize your supply chain so that every shipment supports your business.",
-                "COTEX vous permet d'optimiser votre chaîne logistique afin que chaque expédition serve vos affaires.",
+                "INTRAD gives your supply chain the structure of good software: clear steps, clean data and no lost shipments.",
+                "INTRAD donne à votre chaîne d'approvisionnement la structure d'un bon logiciel : des étapes claires, des données propres et aucune expédition perdue.",
               ),
             )}
           </p>
-
-          <div className="mt-8 inline-flex items-center gap-3 rounded-full border border-sky-100 bg-white py-2 pl-2 pr-5 text-sm font-semibold text-[#123c68] shadow-sm">
-            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-[#2384c6] to-[#20a9e8] text-white">
-              <ShieldCheck className="h-5 w-5" />
-            </span>
-            {t("A partner you can count on", "Un partenaire sur qui compter")}
-          </div>
         </div>
 
-        <div className="grid gap-5 sm:grid-cols-2">
+        <div className="border border-white/15">
+          <div className="flex items-center justify-between border-b border-white/15 px-5 py-3 font-mono text-[10px] uppercase tracking-[0.18em] text-white/45">
+            <span>settings / {t("guarantees", "garanties")}</span>
+            <span className="text-[#5fb4f0]">
+              {points.length}/{points.length} {t("enabled", "actives")}
+            </span>
+          </div>
+
           {points.map((item, index) => (
-            <article
+            <div
               key={`${item.title}-${index}`}
-              className={`group relative overflow-hidden rounded-3xl border border-white bg-white p-7 shadow-[0_10px_40px_rgba(30,71,116,0.08)] transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_25px_60px_rgba(35,132,198,0.18)] ${
-                index % 2 === 1 ? "sm:translate-y-8" : ""
-              }`}
+              className="group flex items-start gap-5 border-b border-white/10 px-5 py-6 transition-colors last:border-b-0 hover:bg-white/[0.04] sm:px-6"
             >
-              <div className="mb-7 flex items-center justify-between">
-                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-sky-50 text-[#2384c6] transition-all duration-500 group-hover:bg-gradient-to-br group-hover:from-[#2384c6] group-hover:to-[#20a9e8] group-hover:text-white">
-                  <WebsiteIcon
-                    name={item.icon}
-                    className="h-6 w-6"
-                    strokeWidth={1.8}
-                  />
-                </div>
-
-                <span className="text-4xl font-extrabold tracking-tight text-slate-100 transition-colors duration-500 group-hover:text-sky-100">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
+              <WebsiteIcon name={item.icon} className="mt-1 h-5 w-5 shrink-0 text-white/60" strokeWidth={1.5} />
+              <div className="flex-1">
+                <h3 className="text-lg font-semibold text-white">{item.title}</h3>
+                {item.text && <p className="mt-1.5 text-sm leading-7 text-[#a9acb2]">{item.text}</p>}
               </div>
-
-              <h3 className="text-xl font-bold text-[#123c68]">{item.title}</h3>
-              {item.text && (
-                <p className="mt-3 text-sm leading-7 text-slate-500">
-                  {item.text}
-                </p>
-              )}
-
-              <div className="mt-6 h-1 w-10 rounded-full bg-[#e3262e]/70 transition-all duration-500 group-hover:w-20 group-hover:bg-[#e3262e]" />
-            </article>
+              <span
+                role="img"
+                aria-label={t("Enabled", "Activé")}
+                className="mt-1 flex h-6 w-11 shrink-0 items-center justify-end bg-[#1a8fe3] p-1"
+              >
+                <span className="h-4 w-4 bg-white" />
+              </span>
+            </div>
           ))}
         </div>
       </div>

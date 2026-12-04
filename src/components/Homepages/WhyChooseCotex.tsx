@@ -2,12 +2,13 @@
 
 import WebsiteIcon from "@/components/website/WebsiteIcon";
 import { useSection } from "@/components/website/WebsiteProvider";
-import { ArrowRight, ShieldCheck } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { useLang } from "./LanguageProvider";
 import { Eyebrow, Highlight } from "./parts";
 
-// Dashboard → Website → Home → Why choose COTEX (vision & mission)
+// Dashboard → Website → Home → Why choose INTRAD (vision & mission)
+// (file name kept so the existing page imports keep working)
 export default function WhyChooseCotex() {
   const { t } = useLang();
   const section = useSection("home.vision");
@@ -15,19 +16,19 @@ export default function WhyChooseCotex() {
   const blocks = section
     .items([
       {
-        icon: "Globe2",
-        title: t("Our Vision", "Notre Vision"),
+        icon: "Target",
+        title: t("North star", "Notre étoile polaire"),
         text: t(
-          "We work tirelessly to become the undisputed leader in logistics across Africa.",
-          "Nous travaillons d'arrache-pied afin de devenir le Leader incontesté de la Logistique en Afrique.",
+          "To be the trusted bridge between producers and markets, making international trade simple for every business.",
+          "Être le pont de confiance entre producteurs et marchés, et rendre le commerce international simple pour chaque entreprise.",
         ),
       },
       {
         icon: "TrendingUp",
-        title: t("Our Mission", "Notre Mission"),
+        title: t("Daily mission", "Mission au quotidien"),
         text: t(
-          "We help you achieve fast and sustainable savings while improving your purchasing performance.",
-          "Nous vous aidons à réaliser des économies rapides et durables, tout en améliorant votre performance en matière d'achat.",
+          "To source, move and distribute your goods with speed, transparency and fair costs.",
+          "Sourcer, transporter et distribuer vos marchandises avec rapidité, transparence et des coûts justes.",
         ),
       },
     ])
@@ -35,91 +36,60 @@ export default function WhyChooseCotex() {
 
   if (section.hidden) return null;
 
-  const image = section.text("imageUrl", "/images/cotex-port.png");
+  const image = section.text("imageUrl", "/intrad-flow.svg");
 
   return (
-    <section className="relative overflow-hidden bg-[#f3f8fc]">
-      <div className="grid lg:grid-cols-2">
-        <div className="group relative min-h-[420px] overflow-hidden bg-gradient-to-br from-[#2384c6] to-[#20a9e8] lg:min-h-[680px]">
-          {image && (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              src={image}
-              alt={t(
-                "International shipping port and logistics operations",
-                "Port maritime international et opérations logistiques",
-              )}
-              loading="lazy"
-              className="absolute inset-0 h-full w-full object-cover transition-transform duration-1000 group-hover:scale-105"
-            />
-          )}
-
-          <div className="absolute inset-0 bg-gradient-to-t from-[#1e4774]/55 via-transparent to-transparent" />
-
-          <div className="absolute bottom-8 left-8 flex items-center gap-3 rounded-full border border-white/20 bg-white/10 px-5 py-3 text-white backdrop-blur-lg">
-            <ShieldCheck size={20} />
-            <span className="text-sm font-medium">
-              {t("Your logistics partner", "Votre partenaire logistique")}
-            </span>
+    <section className="border-b border-[#0c0d10] bg-[#f5f4f0]">
+      <div className="mx-auto max-w-[1400px] px-5 py-20 sm:px-8 sm:py-28 lg:px-10">
+        <div className="grid gap-10 lg:grid-cols-[1fr_1fr] lg:items-end">
+          <div>
+            <Eyebrow index="05">{section.text("subtitle", t("Direction", "Cap"))}</Eyebrow>
+            <h2 className="text-5xl font-semibold leading-[0.98] tracking-[-0.04em] text-[#0c0d10] sm:text-7xl">
+              <Highlight text={section.text("title", t("Where INTRAD *is heading*", "Le *cap* d'INTRAD"))} />
+            </h2>
           </div>
+          <p className="max-w-lg text-lg leading-8 text-[#3d4047] lg:justify-self-end">
+            {section.text(
+              "body",
+              t(
+                "We combine trade know-how with modern tools, so your goods move faster and you always know where they are.",
+                "Nous associons le savoir-faire commercial à des outils modernes : vos marchandises circulent plus vite et vous savez toujours où elles sont.",
+              ),
+            )}
+          </p>
         </div>
 
-        <div className="relative flex items-center bg-[#f3f8fc] px-6 py-16 sm:px-12 lg:px-16 xl:px-24">
-          <div className="absolute right-0 top-0 h-64 w-64 rounded-full bg-blue-50/70 blur-[100px]" />
-
-          <div className="relative z-10 max-w-xl">
-            <Eyebrow>
-              {section.text("subtitle", t("Why COTEX", "Pourquoi COTEX"))}
-            </Eyebrow>
-
-            <h2 className="text-4xl font-bold leading-tight tracking-tight text-[#123c68] sm:text-5xl">
-              <Highlight
-                text={section.text(
-                  "title",
-                  t("Why Choose *COTEX*", "Pourquoi Choisir *COTEX*"),
-                )}
+        <div className="mt-14 grid border border-[#0c0d10] bg-white lg:grid-cols-[1.2fr_1fr]">
+          {image && (
+            <div className="border-b border-[#0c0d10] lg:border-b-0 lg:border-r">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={image}
+                alt={t("Warehouse, truck and air cargo operations", "Opérations d'entrepôt, de camion et de fret aérien")}
+                loading="lazy"
+                className="h-full min-h-[300px] w-full object-cover"
               />
-            </h2>
-
-            <p className="mt-6 text-base leading-8 text-slate-500">
-              {section.text(
-                "body",
-                t(
-                  "COTEX helps you optimize your logistics chain to support your business operations.",
-                  "COTEX vous permet d'optimiser votre chaîne logistique dans le cadre de vos affaires.",
-                ),
-              )}
-            </p>
-
-            <div className="my-9 h-px w-full bg-sky-100" />
-
-            <div className="grid gap-6 sm:grid-cols-2">
-              {blocks.map((block, index) => (
-                <div
-                  key={`${block.title}-${index}`}
-                  className="group rounded-3xl border border-white bg-white p-6 shadow-[0_10px_40px_rgba(30,71,116,0.08)] transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_20px_50px_rgba(35,132,198,0.16)]"
-                >
-                  <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 text-[#20a5e8] transition-all duration-300 group-hover:bg-[#20a5e8] group-hover:text-white">
-                    <WebsiteIcon name={block.icon} size={24} />
-                  </div>
-                  <h3 className="text-lg font-bold text-[#123c68]">
-                    {block.title}
-                  </h3>
-                  {block.text && (
-                    <p className="mt-3 text-sm leading-7 text-slate-500">
-                      {block.text}
-                    </p>
-                  )}
-                </div>
-              ))}
             </div>
+          )}
+
+          <div className="flex flex-col">
+            {blocks.map((block, index) => (
+              <div key={`${block.title}-${index}`} className="flex-1 border-b border-[#0c0d10]/15 p-7 sm:p-9">
+                <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.18em] text-[#8a8d91]">
+                  <span>{String(index + 1).padStart(2, "0")}</span>
+                  <WebsiteIcon name={block.icon} size={18} strokeWidth={1.5} className="text-[#1a8fe3]" />
+                </div>
+                <h3 className="mt-5 text-2xl font-semibold tracking-tight text-[#0c0d10]">{block.title}</h3>
+                {block.text && <p className="mt-3 text-[15px] leading-7 text-[#5a5e66]">{block.text}</p>}
+              </div>
+            ))}
 
             <Link
               href={section.text("buttonUrl", "/about")}
-              className="mt-10 inline-flex items-center gap-3 rounded-full bg-gradient-to-r from-[#2384c6] to-[#20a9e8] px-7 py-4 text-sm font-bold text-white shadow-lg shadow-sky-500/30 transition-all duration-300 hover:-translate-y-1"
+              className="group flex items-center justify-between bg-[#0c0d10] px-7 py-5 text-sm font-medium text-white transition hover:bg-[#1a8fe3] sm:px-9"
             >
-              {section.text("buttonText", t("Discover more", "En savoir plus"))}
-              <ArrowRight size={18} />
+              {section.text("buttonText", t("Company profile", "Profil de l'entreprise"))}
+              <ArrowRight size={17} className="transition-transform group-hover:translate-x-1" />
             </Link>
           </div>
         </div>
