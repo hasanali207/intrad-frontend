@@ -27,7 +27,7 @@ export const viewport: Viewport = {
 export async function generateMetadata(): Promise<Metadata> {
   const { settings, locale } = await getWebsite();
 
-  const name = settings.companyName || "COTEX Cameroun";
+  const name = settings.companyName || "Intrad";
   const title = settings.metaTitle || `${name} | Integrated Logistics Business`;
   const description =
     settings.metaDescription ||
