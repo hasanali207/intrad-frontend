@@ -35,7 +35,7 @@ const SW_ENABLED =
   process.env.NODE_ENV === "production" ||
   process.env.NEXT_PUBLIC_ENABLE_SW === "true";
 
-const INSTALL_DISMISSED = "cotex:install-dismissed";
+const INSTALL_DISMISSED = "Intrad:install-dismissed";
 
 export default function PwaProvider() {
   const { t } = useLang();
@@ -300,7 +300,7 @@ export default function PwaProvider() {
           </span>
           <span className="text-sm">
             <span className="block font-bold text-[#123c68]">
-              {t("Install COTEX", "Installer COTEX")}
+              {t("Install Intrad", "Installer Intrad")}
             </span>
             <span className="block text-xs text-slate-500">
               {t(

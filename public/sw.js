@@ -1,17 +1,17 @@
 /* =====================================================================
-   COTEX service worker: makes the website and dashboard work offline.
+   Intrad service worker: makes the website and dashboard work offline.
 
    - Pages:        network first, then the saved copy, then /offline
    - App files:    /_next/static, icons, fonts -> saved once, served from the device
    - Images:       shown from the device, refreshed in the background
    - API reads:    GET /api/v1/... -> network first, saved copy when offline
-                   (marked with the header "x-cotex-offline: 1")
+                   (marked with the header "x-Intrad-offline: 1")
    - API writes:   never cached; the app keeps them in its outbox (lib/offline/outbox.ts)
 
    Bump VERSION when this file changes so old caches are removed.
    ===================================================================== */
 
-const VERSION = "cotex-v1";
+const VERSION = "Intrad-v1";
 const PAGES = `${VERSION}-pages`;
 const STATIC = `${VERSION}-static`;
 const IMAGES = `${VERSION}-images`;
@@ -62,7 +62,7 @@ self.addEventListener("message", (event) => {
 
 // Background sync (Chrome / Android): ask open pages to send the outbox
 self.addEventListener("sync", (event) => {
-  if (event.tag === "cotex-outbox") {
+  if (event.tag === "Intrad-outbox") {
     event.waitUntil(
       self.clients.matchAll({ includeUncontrolled: true, type: "window" }).then((clients) => {
         clients.forEach((client) => client.postMessage({ type: "FLUSH_OUTBOX" }));
@@ -103,12 +103,12 @@ self.addEventListener("fetch", (event) => {
           const saved = await cache.match(request);
           if (saved) {
             const headers = new Headers(saved.headers);
-            headers.set("x-cotex-offline", "1");
+            headers.set("x-Intrad-offline", "1");
             return new Response(await saved.blob(), { status: saved.status, statusText: saved.statusText, headers });
           }
           return new Response(
             JSON.stringify({ success: false, offline: true, message: "Offline: no saved copy of this data yet." }),
-            { status: 503, headers: { "Content-Type": "application/json", "x-cotex-offline": "1" } },
+            { status: 503, headers: { "Content-Type": "application/json", "x-Intrad-offline": "1" } },
           );
         }
       })(),

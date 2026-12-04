@@ -44,7 +44,7 @@ const FALLBACK_SERVICES: { url: string; title: Label }[] = [
 
 const QUICK_LINKS: { href: string; label: Label }[] = [
   { href: "/", label: ["Home", "Accueil"] },
-  { href: "/about", label: ["About COTEX", "À propos de COTEX"] },
+  { href: "/about", label: ["About Intrad", "À propos de Intrad"] },
   { href: "/services", label: ["Our Services", "Nos Services"] },
   { href: "/purchase", label: ["Purchasing Center", "Centrale d'Achat"] },
   { href: "/tracking", label: ["Track a Shipment", "Suivre une expédition"] },
@@ -121,8 +121,8 @@ export default function Footer() {
                 {footer.text(
                   "subtitle",
                   t(
-                    "Ready to ship with COTEX?",
-                    "Prêt à expédier avec COTEX ?",
+                    "Ready to ship with Intrad?",
+                    "Prêt à expédier avec Intrad ?",
                   ),
                 )}
               </h3>
@@ -159,7 +159,7 @@ export default function Footer() {
             <Link
               href="/"
               className="inline-flex"
-              aria-label={settings.companyName || "COTEX"}
+              aria-label={settings.companyName || "Intrad"}
             >
               <BrandLogo light size="lg" />
             </Link>
@@ -168,8 +168,8 @@ export default function Footer() {
               {footer.text(
                 "body",
                 t(
-                  "COTEX Cameroun connects Africa and India with air cargo, sea groupage, road transport, customs clearance and a purchasing center.",
-                  "COTEX Cameroun relie l'Afrique et l'Inde : air cargo, groupage maritime, transport routier, transit-douane et centrale d'achat.",
+                  "Intrad Cameroun connects Africa and India with air cargo, sea groupage, road transport, customs clearance and a purchasing center.",
+                  "Intrad Cameroun relie l'Afrique et l'Inde : air cargo, groupage maritime, transport routier, transit-douane et centrale d'achat.",
                 ),
               )}
             </p>
@@ -280,7 +280,7 @@ export default function Footer() {
         <div className="mx-auto flex max-w-[1400px] flex-col items-center justify-between gap-4 px-4 py-5 text-xs text-sky-100/90 sm:flex-row sm:px-6 lg:px-10">
           <p className="text-center sm:text-left">
             © {new Date().getFullYear()}{" "}
-            {settings.companyName || "COTEX Cameroun"}.{" "}
+            {settings.companyName || "Intrad Cameroun"}.{" "}
             {t("All rights reserved.", "Tous droits réservés.")}
           </p>
 

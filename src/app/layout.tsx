@@ -46,7 +46,7 @@ export async function generateMetadata(): Promise<Metadata> {
           .map((word) => word.trim())
           .filter(Boolean)
       : [
-          "COTEX",
+          "Intrad",
           "logistique Cameroun",
           "fret Inde Cameroun",
           "groupage maritime",
@@ -63,7 +63,7 @@ export async function generateMetadata(): Promise<Metadata> {
       icon: settings.faviconUrl || "/icons/icon-192.png",
       apple: "/icons/apple-touch-icon.png",
     },
-    appleWebApp: { capable: true, title: "COTEX", statusBarStyle: "default" },
+    appleWebApp: { capable: true, title: "Intrad", statusBarStyle: "default" },
     formatDetection: { telephone: true },
     openGraph: {
       title,

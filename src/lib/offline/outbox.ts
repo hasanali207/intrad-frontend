@@ -26,9 +26,9 @@ export type OutboxItem = {
   error?: string | null;
 };
 
-const DB_NAME = "cotex-offline";
+const DB_NAME = "Intrad-offline";
 const STORE = "outbox";
-const EVENT = "cotex-outbox-change";
+const EVENT = "Intrad-outbox-change";
 
 const hasIndexedDb = () =>
   typeof window !== "undefined" && "indexedDB" in window;
@@ -108,7 +108,7 @@ export const addToOutbox = async (
       registration as ServiceWorkerRegistration & {
         sync?: { register: (tag: string) => Promise<void> };
       }
-    )?.sync?.register("cotex-outbox");
+    )?.sync?.register("Intrad-outbox");
   } catch {
     // not supported: PwaProvider retries on the "online" event
   }

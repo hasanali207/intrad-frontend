@@ -174,7 +174,7 @@ const SECTION_FR: Record<string, [string, string?]> = {
     "Chaque point affiche son texte au survol ; sa ligne courte (champ Chiffre / ligne courte) s'affiche sur la photo.",
   ],
   "home.strengths": ["Nos points forts"],
-  "home.vision": ["Pourquoi COTEX (vision & mission)"],
+  "home.vision": ["Pourquoi Intrad (vision & mission)"],
   "home.process": ["Comment ça marche"],
   "home.quote": [
     "Formulaire de cotation",
@@ -1361,8 +1361,8 @@ export default function WebsiteEditor() {
                   value={settings.logoUrl}
                   onChange={(url) => setField("logoUrl", url)}
                   hint={t(
-                    "PNG with a transparent background. Empty = the drawn COTEX logo.",
-                    "PNG à fond transparent. Vide = logo COTEX dessiné.",
+                    "PNG with a transparent background. Empty = the drawn Intrad logo.",
+                    "PNG à fond transparent. Vide = logo Intrad dessiné.",
                   )}
                 />
                 <ImageField
@@ -1535,7 +1535,7 @@ export default function WebsiteEditor() {
                       className={inputClass}
                       value={settings.website ?? ""}
                       onChange={(e) => setField("website", e.target.value)}
-                      placeholder="https://cotex-cm.com"
+                      placeholder="https://Intrad-cm.com"
                     />
                   </Field>
                 </div>

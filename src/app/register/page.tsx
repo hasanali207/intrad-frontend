@@ -63,7 +63,7 @@ export default function CustomerSignupPage() {
 
       <div className="relative w-full max-w-md">
         <div className="mb-6 flex justify-center">
-          <Link href="/" aria-label="COTEX">
+          <Link href="/" aria-label="Intrad">
             <BrandLogo />
           </Link>
         </div>

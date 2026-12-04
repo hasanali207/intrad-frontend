@@ -62,12 +62,12 @@ export const LOCALE_COOKIE = "site_locale";
 
 // Used when the API is down (build time, maintenance). Components keep their own text.
 export const FALLBACK_SETTINGS: WebsiteSettings = {
-  companyName: "COTEX Cameroun",
+  companyName: "Intrad Cameroun",
   logoUrl: null,
-  email: "contact@cotex-cm.com",
+  email: "contact@Intrad-cm.com",
   phone: "+237 696 658 157",
   address: "616 Rue des écoles, Akwa-Douala (Carrefour Idéal), Cameroun",
-  website: "https://cotex-cm.com",
+  website: "https://Intrad-cm.com",
   logoDarkUrl: null,
   faviconUrl: null,
   primaryColor: "#2384c6",
@@ -76,9 +76,9 @@ export const FALLBACK_SETTINGS: WebsiteSettings = {
   businessHours: "Lun - Sam : 9:00 - 17:00",
   mapEmbedUrl: null,
   socialLinks: {},
-  metaTitle: "COTEX Cameroun | Integrated Logistics Business",
+  metaTitle: "Intrad Cameroun | Integrated Logistics Business",
   metaDescription:
-    "COTEX Cameroun : air cargo, groupage maritime, transport routier, transit-douane, logistique et centrale d'achat entre l'Afrique et l'Inde.",
+    "Intrad Cameroun : air cargo, groupage maritime, transport routier, transit-douane, logistique et centrale d'achat entre l'Afrique et l'Inde.",
   metaKeywords: null,
   ogImageUrl: null,
   googleAnalyticsId: null,

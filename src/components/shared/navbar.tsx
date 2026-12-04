@@ -86,7 +86,7 @@ const FALLBACK_SERVICES = [
 
 const NAVIGATION: NavItem[] = [
   { href: "/", label: ["Home", "Accueil"] },
-  { href: "/about", label: ["About COTEX", "À propos de COTEX"] },
+  { href: "/about", label: ["About Intrad", "À propos de Intrad"] },
   {
     href: "/services",
     label: ["Our Services", "Nos Services"],
@@ -246,7 +246,7 @@ export default function NavBar() {
           <Link
             href="/"
             className="flex shrink-0 items-center"
-            aria-label={settings.companyName || "COTEX"}
+            aria-label={settings.companyName || "Intrad"}
           >
             <BrandLogo />
           </Link>

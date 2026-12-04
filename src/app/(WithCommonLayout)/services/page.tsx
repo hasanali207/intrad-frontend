@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Nos services",
   description:
-    "Air cargo, groupage maritime, transport routier, transit-douane, logistique et centrale d'achat : les services de COTEX Cameroun.",
+    "Air cargo, groupage maritime, transport routier, transit-douane, logistique et centrale d'achat : les services de Intrad Cameroun.",
 };
 
 export default function Page() {

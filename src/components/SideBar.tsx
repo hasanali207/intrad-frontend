@@ -1,14 +1,14 @@
 "use client";
 
-import { MENU, type MenuLink } from "@/components/dashboard/menu";
-import { useLang } from "@/components/Homepages/LanguageProvider";
-import { listOutbox, onOutboxChange } from "@/lib/offline/outbox";
-import api from "@/lib/axios";
 import {
   canSee,
   isKnownRole,
   type UserRole,
 } from "@/app/(WithdashBoardLayOut)/roleAccess";
+import { MENU, type MenuLink } from "@/components/dashboard/menu";
+import { useLang } from "@/components/Homepages/LanguageProvider";
+import api from "@/lib/axios";
+import { listOutbox, onOutboxChange } from "@/lib/offline/outbox";
 import {
   ChevronsLeft,
   ChevronsRight,
@@ -125,7 +125,7 @@ export default function Sidebar({
         <Link
           href="/dashboard"
           className="flex min-w-0 items-center gap-2.5"
-          aria-label="COTEX"
+          aria-label="Intrad"
         >
           <span className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#20a9e8] to-[#2384c6] text-white shadow-md shadow-sky-500/30">
             <Ship size={21} strokeWidth={1.8} />
@@ -137,7 +137,7 @@ export default function Sidebar({
           {!collapsed && (
             <span className="min-w-0">
               <span className="block text-lg font-extrabold leading-none tracking-tight text-[#e3262e]">
-                COTEX
+                Intrad
               </span>
               <span className="mt-1 block truncate text-[9px] font-semibold uppercase tracking-[1.5px] text-slate-400">
                 Logistics &amp; Procurement

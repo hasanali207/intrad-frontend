@@ -8,7 +8,7 @@ export default function Loading() {
           <div className="absolute inset-0 animate-spin rounded-full border-4 border-transparent border-t-[#2384c6]" />
         </div>
         <p className="text-sm font-semibold tracking-wide text-[#123c68]">
-          COTEX
+          Intrad
         </p>
       </div>
     </div>

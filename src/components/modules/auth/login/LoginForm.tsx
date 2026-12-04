@@ -1,7 +1,7 @@
 "use client";
 
-import { useLang } from "@/components/Homepages/LanguageProvider";
 import { homeFor } from "@/app/(WithdashBoardLayOut)/roleAccess";
+import { useLang } from "@/components/Homepages/LanguageProvider";
 import { setUser } from "@/Redux/Features/Auth/authSlice";
 import { useAppDispatch } from "@/Redux/hook";
 import { loginUser } from "@/services/auth";
@@ -28,10 +28,10 @@ import toast from "react-hot-toast";
 // CONSTANTS
 // ==========================================================
 
-const BRAND_NAME = "COTEX Cameroun";
+const BRAND_NAME = "Intrad Cameroun";
 
 // Photo of the left panel. Without it the panel stays brand blue.
-const SIDE_IMAGE = "/images/cotex-port.png";
+const SIDE_IMAGE = "/images/Intrad-port.png";
 
 // Only allow internal paths ("/something"), never "//evil.com" or "https://..."
 const getSafeRedirect = (path: string | null) => {
@@ -69,7 +69,7 @@ function Logo({ light = false }: { light?: boolean }) {
             light ? "text-white" : "text-[#e3262e]"
           }`}
         >
-          COTEX
+          Intrad
         </span>
         <span
           className={`mt-1 block text-[8px] font-semibold tracking-[1.5px] ${
@@ -245,7 +245,7 @@ const LoginForm = () => {
           <div className="pointer-events-none absolute -bottom-20 -left-16 h-72 w-72 rounded-full bg-white/10 blur-3xl" />
 
           <div className="relative z-10 flex h-full min-h-[660px] flex-col justify-between p-10 xl:p-14">
-            <Link href="/" aria-label="COTEX">
+            <Link href="/" aria-label="Intrad">
               <Logo light />
             </Link>
 
@@ -299,7 +299,7 @@ const LoginForm = () => {
           <div className="mb-8 text-center">
             <Link
               href="/"
-              aria-label="COTEX"
+              aria-label="Intrad"
               className="mb-6 inline-flex lg:hidden"
             >
               <Logo />

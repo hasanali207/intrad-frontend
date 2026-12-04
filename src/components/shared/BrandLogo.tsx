@@ -3,7 +3,7 @@
 import { useWebsite } from "@/components/website/WebsiteProvider";
 import { Ship } from "lucide-react";
 
-// Logo from Dashboard → Website → Brand (logoUrl / logoDarkUrl), else the drawn COTEX mark.
+// Logo from Dashboard → Website → Brand (logoUrl / logoDarkUrl), else the drawn Intrad mark.
 export default function BrandLogo({
   light = false,
   size = "md",
@@ -24,7 +24,7 @@ export default function BrandLogo({
     return (
       <img
         src={image}
-        alt={settings.companyName || "COTEX"}
+        alt={settings.companyName || "Intrad"}
         className={`${height} w-auto object-contain ${light && !settings.logoDarkUrl ? "rounded-lg bg-white/95 p-1" : ""}`}
       />
     );
@@ -58,7 +58,7 @@ export default function BrandLogo({
             light ? "text-white" : "text-[#e3262e]"
           }`}
         >
-          COTEX
+          Intrad
         </span>
         <span
           className={`mt-1 block text-[8px] font-semibold tracking-[1.5px] ${

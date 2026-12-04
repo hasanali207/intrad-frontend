@@ -6,7 +6,7 @@ import Process from "@/components/Homepages/Process";
 import Products from "@/components/Homepages/Products";
 import Quote from "@/components/Homepages/Quote";
 import Why from "@/components/Homepages/Why";
-import WhyChooseCotex from "@/components/Homepages/WhyChooseCotex";
+import WhyChooseIntrad from "@/components/Homepages/WhyChooseIntrad";
 
 // Every section reads its text from Dashboard → Website and can be switched off there.
 export default function HomePage() {
@@ -18,7 +18,7 @@ export default function HomePage() {
       <Products />
       <ExpertiseSection />
       <Why />
-      <WhyChooseCotex />
+      <WhyChooseIntrad />
       <Process />
       <Quote />
     </>

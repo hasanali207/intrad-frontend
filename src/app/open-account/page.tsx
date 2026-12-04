@@ -267,7 +267,7 @@ export default function OpenAccountPage() {
 
       <div className="relative mx-auto max-w-6xl">
         <div className="mb-8 flex items-center justify-between gap-4">
-          <Link href="/" aria-label="COTEX">
+          <Link href="/" aria-label="Intrad">
             <BrandLogo />
           </Link>
           <Link

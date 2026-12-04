@@ -433,7 +433,7 @@ export default function BranchForm({ mode, onSuccess }: BranchFormProps) {
               className={inputClass}
               type="email"
               value={form.email}
-              placeholder="douala@cotex-cm.com"
+              placeholder="douala@Intrad-cm.com"
               onChange={(e) => set("email", e.target.value)}
             />
           </Field>

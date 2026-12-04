@@ -12,8 +12,8 @@ export default function WhatsAppButton() {
   const href = whatsappLink(
     settings.whatsapp,
     t(
-      "Hello COTEX, I would like information about a shipment.",
-      "Bonjour COTEX, je souhaite des informations sur une expédition.",
+      "Hello Intrad, I would like information about a shipment.",
+      "Bonjour Intrad, je souhaite des informations sur une expédition.",
     ),
   );
 

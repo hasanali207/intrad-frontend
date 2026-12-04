@@ -9,7 +9,7 @@ import { Eyebrow, Highlight } from "./parts";
 
 // Dashboard → Website → Home → Why choose INTRAD (vision & mission)
 // (file name kept so the existing page imports keep working)
-export default function WhyChooseCotex() {
+export default function WhyChooseIntrad() {
   const { t } = useLang();
   const section = useSection("home.vision");
 
@@ -43,9 +43,16 @@ export default function WhyChooseCotex() {
       <div className="mx-auto max-w-[1400px] px-5 py-20 sm:px-8 sm:py-28 lg:px-10">
         <div className="grid gap-10 lg:grid-cols-[1fr_1fr] lg:items-end">
           <div>
-            <Eyebrow index="05">{section.text("subtitle", t("Direction", "Cap"))}</Eyebrow>
+            <Eyebrow index="05">
+              {section.text("subtitle", t("Direction", "Cap"))}
+            </Eyebrow>
             <h2 className="text-5xl font-semibold leading-[0.98] tracking-[-0.04em] text-[#0c0d10] sm:text-7xl">
-              <Highlight text={section.text("title", t("Where INTRAD *is heading*", "Le *cap* d'INTRAD"))} />
+              <Highlight
+                text={section.text(
+                  "title",
+                  t("Where INTRAD *is heading*", "Le *cap* d'INTRAD"),
+                )}
+              />
             </h2>
           </div>
           <p className="max-w-lg text-lg leading-8 text-[#3d4047] lg:justify-self-end">
@@ -65,7 +72,10 @@ export default function WhyChooseCotex() {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={image}
-                alt={t("Warehouse, truck and air cargo operations", "Opérations d'entrepôt, de camion et de fret aérien")}
+                alt={t(
+                  "Warehouse, truck and air cargo operations",
+                  "Opérations d'entrepôt, de camion et de fret aérien",
+                )}
                 loading="lazy"
                 className="h-full min-h-[300px] w-full object-cover"
               />
@@ -74,13 +84,27 @@ export default function WhyChooseCotex() {
 
           <div className="flex flex-col">
             {blocks.map((block, index) => (
-              <div key={`${block.title}-${index}`} className="flex-1 border-b border-[#0c0d10]/15 p-7 sm:p-9">
+              <div
+                key={`${block.title}-${index}`}
+                className="flex-1 border-b border-[#0c0d10]/15 p-7 sm:p-9"
+              >
                 <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.18em] text-[#8a8d91]">
                   <span>{String(index + 1).padStart(2, "0")}</span>
-                  <WebsiteIcon name={block.icon} size={18} strokeWidth={1.5} className="text-[#1a8fe3]" />
+                  <WebsiteIcon
+                    name={block.icon}
+                    size={18}
+                    strokeWidth={1.5}
+                    className="text-[#1a8fe3]"
+                  />
                 </div>
-                <h3 className="mt-5 text-2xl font-semibold tracking-tight text-[#0c0d10]">{block.title}</h3>
-                {block.text && <p className="mt-3 text-[15px] leading-7 text-[#5a5e66]">{block.text}</p>}
+                <h3 className="mt-5 text-2xl font-semibold tracking-tight text-[#0c0d10]">
+                  {block.title}
+                </h3>
+                {block.text && (
+                  <p className="mt-3 text-[15px] leading-7 text-[#5a5e66]">
+                    {block.text}
+                  </p>
+                )}
               </div>
             ))}
 
@@ -88,8 +112,14 @@ export default function WhyChooseCotex() {
               href={section.text("buttonUrl", "/about")}
               className="group flex items-center justify-between bg-[#0c0d10] px-7 py-5 text-sm font-medium text-white transition hover:bg-[#1a8fe3] sm:px-9"
             >
-              {section.text("buttonText", t("Company profile", "Profil de l'entreprise"))}
-              <ArrowRight size={17} className="transition-transform group-hover:translate-x-1" />
+              {section.text(
+                "buttonText",
+                t("Company profile", "Profil de l'entreprise"),
+              )}
+              <ArrowRight
+                size={17}
+                className="transition-transform group-hover:translate-x-1"
+              />
             </Link>
           </div>
         </div>

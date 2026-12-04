@@ -97,7 +97,7 @@ jobs:
           script: |
             set -eu
 
-            cd /opt/cotex-platform/intrad
+            cd /opt/Intrad-platform/intrad
 
             printf '%s' "$DOCKERHUB_TOKEN" |
               docker login docker.io \

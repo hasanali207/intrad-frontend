@@ -181,8 +181,8 @@ function ResetPasswordForm() {
       subtitle={
         isInvite
           ? t(
-              "Welcome to the COTEX customer portal. Choose a password to open your account.",
-              "Bienvenue sur l'espace client COTEX. Choisissez un mot de passe pour activer votre compte.",
+              "Welcome to the Intrad customer portal. Choose a password to open your account.",
+              "Bienvenue sur l'espace client Intrad. Choisissez un mot de passe pour activer votre compte.",
             )
           : t(
               "Use a password you do not use anywhere else.",

@@ -23,7 +23,7 @@ export default function LegalPage({
     <section className="bg-[#f3f8fc] px-5 py-16 sm:px-8 sm:py-20 lg:px-10">
       <article className="mx-auto max-w-3xl rounded-3xl border border-white bg-white p-7 shadow-[0_10px_40px_rgba(30,71,116,0.08)] sm:p-12">
         <p className="text-xs font-bold uppercase tracking-[3px] text-[#2384c6]">
-          {settings.companyName || "COTEX Cameroun"}
+          {settings.companyName || "Intrad Cameroun"}
         </p>
         <h1 className="mt-3 text-3xl font-bold tracking-tight text-[#123c68] sm:text-4xl">
           {section.text("title", fallbackTitle)}

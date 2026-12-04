@@ -1,13 +1,13 @@
 import type { MetadataRoute } from "next";
 
-// Install COTEX as an app (phone home screen / desktop). Works with the service worker in public/sw.js.
+// Install Intrad as an app (phone home screen / desktop). Works with the service worker in public/sw.js.
 export default function manifest(): MetadataRoute.Manifest {
   return {
     id: "/",
-    name: "COTEX Cameroun",
-    short_name: "COTEX",
+    name: "Intrad Cameroun",
+    short_name: "Intrad",
     description:
-      "COTEX Cameroun : suivi des expéditions, cotations et gestion logistique, même hors ligne.",
+      "Intrad Cameroun : suivi des expéditions, cotations et gestion logistique, même hors ligne.",
     start_url: "/dashboard",
     scope: "/",
     display: "standalone",

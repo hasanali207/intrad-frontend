@@ -39,14 +39,14 @@ export default function AboutPage() {
     ])
     .filter((item) => item.title);
 
-  const image = section.text("imageUrl", "/images/cotex-port.png");
+  const image = section.text("imageUrl", "/images/Intrad-port.png");
 
   return (
     <>
       <PageHero
         eyebrow={section.text(
           "subtitle",
-          t("About COTEX", "À propos de COTEX"),
+          t("About Intrad", "À propos de Intrad"),
         )}
         title={section.text("title", "Integrated Logistics Business")}
         image={image}
@@ -60,8 +60,8 @@ export default function AboutPage() {
               text={section.text(
                 "body",
                 t(
-                  "COTEX Cameroun supports importers, distributors and companies in their trade between Africa and India. Purchasing, transport, transit, customs and warehousing: we manage the whole supply chain with one goal, making your logistics a strategic and commercial asset.",
-                  "COTEX Cameroun accompagne les importateurs, distributeurs et entreprises dans leurs échanges entre l'Afrique et l'Inde. Achat, transport, transit, douane et entreposage : nous gérons toute la chaîne logistique avec un seul objectif, faire de votre logistique un atout stratégique et commercial.",
+                  "Intrad Cameroun supports importers, distributors and companies in their trade between Africa and India. Purchasing, transport, transit, customs and warehousing: we manage the whole supply chain with one goal, making your logistics a strategic and commercial asset.",
+                  "Intrad Cameroun accompagne les importateurs, distributeurs et entreprises dans leurs échanges entre l'Afrique et l'Inde. Achat, transport, transit, douane et entreposage : nous gérons toute la chaîne logistique avec un seul objectif, faire de votre logistique un atout stratégique et commercial.",
                 ),
               )}
               className="[&_p]:text-lg [&_p]:leading-9"
